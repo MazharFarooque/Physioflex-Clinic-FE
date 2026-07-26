@@ -31,6 +31,7 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
   <!-- =======================================================
   * Template Name: Clinic
@@ -185,48 +186,156 @@
               </div>
 
               <div class="appointment-form" data-aos="fade-up" data-aos-delay="400">
-                <form action="forms/book-appointment.php" method="post" class="php-email-form">
+
+                <form id="appointmentForm" class="php-email-form" novalidate>
+
                   <div class="row gy-4">
+
+                    <!-- Full Name -->
                     <div class="col-md-6">
-                      <input type="text" name="name" class="form-control" placeholder="Full Name" required="">
-                    </div>
-                    <div class="col-md-6">
-                      <input type="email" name="email" class="form-control" placeholder="Email Address" required="">
-                    </div>
-                    <div class="col-md-6">
-                      <input type="tel" name="phone" class="form-control" placeholder="Phone Number" required="">
-                    </div>
-                    <div class="col-md-6">
-                      <select name="department" class="form-select" required="">
-                        <option value="">Select Treatment</option>
-                        <option value="orthopedic">Orthopedic Physiotherapy</option>
-                        <option value="neurological">Neurological Rehabilitation</option>
-                        <option value="sports">Sports Injury Rehabilitation</option>
-                        <option value="post-surgical">Post-Surgical Rehabilitation</option>
-                        <option value="pain-management">Pain Management Therapy</option>
-                        <option value="home-visit">Home Visit Physiotherapy</option>
-                      </select>
-                    </div>
-                    <div class="col-md-6">
-                      <input type="date" name="date" class="form-control" required="">
+                      <input type="text" id="name" name="name" class="form-control" placeholder="Full Name" required>
                     </div>
 
-                    <div class="col-12">
-                      <textarea name="message" class="form-control" rows="4"
-                        placeholder="Additional notes or symptoms (optional)"></textarea>
+                    <!-- Mobile -->
+                    <div class="col-md-6">
+                      <input type="tel" id="phone" name="phone" class="form-control" placeholder="Mobile Number"
+                        pattern="[6-9]{1}[0-9]{9}" maxlength="10" required>
                     </div>
-                    <div class="col-12">
-                      <div class="loading">Loading</div>
-                      <div class="error-message"></div>
-                      <div class="sent-message">Your appointment has been scheduled. Thank you!</div>
-                      <button type="submit" class="btn-book">Book Appointment Now</button>
+
+                    <!-- Email -->
+                    <div class="col-md-6">
+                      <input type="email" id="email" name="email" class="form-control" placeholder="Email Address">
                     </div>
+
+                    <!-- Age -->
+                    <div class="col-md-6">
+                      <input type="number" id="age" name="age" class="form-control" placeholder="Age" min="1" max="120"
+                        required>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="col-md-6">
+                      <select id="gender" name="gender" class="form-select" required>
+
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+
+                      </select>
+                    </div>
+
+                    <!-- Treatment -->
+                    <div class="col-md-6">
+                      <select id="treatment" name="treatment" class="form-select" required>
+
+                        <option value="">Select Treatment</option>
+
+                        <option value="Orthopedic Physiotherapy">
+                          Orthopedic Physiotherapy
+                        </option>
+
+                        <option value="Neurological Rehabilitation">
+                          Neurological Rehabilitation
+                        </option>
+
+                        <option value="Sports Injury Rehabilitation">
+                          Sports Injury Rehabilitation
+                        </option>
+
+                        <option value="Post-Surgical Rehabilitation">
+                          Post-Surgical Rehabilitation
+                        </option>
+
+                        <option value="Pain Management Therapy">
+                          Pain Management Therapy
+                        </option>
+
+                        <option value="Home Visit Physiotherapy">
+                          Home Visit Physiotherapy
+                        </option>
+
+                        <option value="Others">
+                          Others
+                        </option>
+
+                      </select>
+                    </div>
+
+                    <!-- Appointment Date -->
+                    <div class="col-md-6">
+                      <input type="text" id="appointmentDate" name="appointmentDate" class="form-control"
+                        placeholder="Select Appointment Date" autocomplete="off" required>
+                    </div>
+
+                    <!-- Appointment Time -->
+                    <div class="col-md-6">
+                      <input type="text" id="appointmentTime" name="appointmentTime" class="form-control"
+                        placeholder="Select Time Slot" autocomplete="off" required>
+                    </div>
+
+                    <!-- Home Visit -->
+                    <div class="col-md-6">
+                      <select id="home_visit" name="homeVisit" class="form-select" required>
+
+                        <option value="" selected disabled>
+                          Home Visit Required?
+                        </option>
+
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+
+                      </select>
+                    </div>
+
+                    <!-- Emergency Contact -->
+                    <div class="col-md-6">
+                      <input type="tel" id="emergency_contact" name="emergencyContact" class="form-control"
+                        placeholder="Emergency Contact (Optional)" maxlength="10">
+                    </div>
+
+                    <!-- Symptoms -->
+                    <div class="col-12">
+                      <textarea id="message" name="message" class="form-control" rows="5"
+                        placeholder="Describe your symptoms or problem (Optional)"></textarea>
+                    </div>
+
+                    <!-- Messages -->
+                    <div class="col-12">
+
+                      <div id="loading" class="loading" style="display:none;">
+                        Booking your appointment...
+                      </div>
+
+                      <div id="error-message" class="error-message" style="display:none;">
+                      </div>
+
+                      <div id="success-message" class="sent-message" style="display:none;">
+                        Your appointment has been booked successfully.
+                      </div>
+
+                    </div>
+
+                    <!-- Button -->
+                    <div class="col-12">
+
+                      <button id="submitBtn" type="submit" class="btn-book">
+
+                        BOOK APPOINTMENT NOW
+
+                      </button>
+
+                    </div>
+
                   </div>
+
                 </form>
+
               </div>
 
               <div class="emergency-info" data-aos="fade-up" data-aos-delay="500">
-                <p><i class="bi bi-exclamation-triangle"></i> For urgent assistance, please call <strong>+91 9021756646</strong>
+                <p><i class="bi bi-exclamation-triangle"></i> For urgent assistance, please call <strong>+91
+                    9021756646</strong>
                   or contact us directly for immediate support.</p>
               </div>
 
@@ -239,7 +348,7 @@
     </section><!-- /Appointmnet Section -->
 
   </main>
-<footer id="footer" class="footer-16 footer position-relative">
+  <footer id="footer" class="footer-16 footer position-relative">
 
     <div class="container">
 
@@ -385,7 +494,7 @@
     </div>
 
   </footer>
-  
+
   <!-- Scroll Top -->
   <a href="#!" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
       class="bi bi-arrow-up-short"></i></a>
@@ -395,7 +504,7 @@
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <!-- <script src="assets/vendor/php-email-form/validate.js"></script> -->
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
@@ -404,6 +513,45 @@
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+  <script>
+
+    // Appointment Date
+    flatpickr("#appointmentDate", {
+
+      dateFormat: "d-m-Y",
+
+      minDate: "today",
+
+      disable: [
+        function (date) {
+          return date.getDay() === 0;
+        }
+      ]
+
+    });
+
+    // Appointment Time
+    flatpickr("#appointmentTime", {
+
+      enableTime: true,
+
+      noCalendar: true,
+
+      dateFormat: "h:i K",
+
+      time_24hr: false,
+
+      minuteIncrement: 30,
+
+      minTime: "09:00",
+
+      maxTime: "17:00"
+
+    });
+
+  </script>
 </body>
 
 </html>

@@ -145,3 +145,190 @@
   });
 
 })();
+
+// =====================================================
+// Appointment Booking Form - PhysioFlex
+// =====================================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("appointmentForm");
+
+    // Form not present on current page
+    if (!form) {
+        return;
+    }
+
+    const submitBtn = document.getElementById("submitBtn");
+    const loading = document.getElementById("loading");
+    const errorMessage = document.getElementById("error-message");
+    const successMessage = document.getElementById("success-message");
+
+    form.addEventListener("submit", async function (e) {
+
+        e.preventDefault();
+
+        // Hide old messages
+        errorMessage.style.display = "none";
+        successMessage.style.display = "none";
+
+        // Read all form values
+        const appointment = {
+
+            name: document.getElementById("name").value.trim(),
+
+            phone: document.getElementById("phone").value.trim(),
+
+            email: document.getElementById("email").value.trim(),
+
+            age: document.getElementById("age").value.trim(),
+
+            gender: document.getElementById("gender").value,
+
+            treatment: document.getElementById("treatment").value,
+
+            appointmentDate: document.getElementById("appointmentDate").value,
+
+            appointmentTime: document.getElementById("appointmentTime").value,
+
+            homeVisit: document.getElementById("home_visit").value,
+
+            emergencyContact: document.getElementById("emergency_contact").value.trim(),
+
+            message: document.getElementById("message").value.trim()
+
+        };
+
+        // ===============================
+        // Frontend Validation
+        // ===============================
+
+        if (appointment.name === "") {
+            showError("Please enter your full name.");
+            return;
+        }
+
+        if (!/^[6-9][0-9]{9}$/.test(appointment.phone)) {
+            showError("Please enter a valid mobile number.");
+            return;
+        }
+
+        if (appointment.email !== "" &&
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(appointment.email)) {
+
+            showError("Please enter a valid email address.");
+            return;
+        }
+
+        if (appointment.age === "" ||
+            appointment.age < 1 ||
+            appointment.age > 120) {
+
+            showError("Please enter a valid age.");
+            return;
+        }
+
+        if (appointment.gender === "") {
+            showError("Please select gender.");
+            return;
+        }
+
+        if (appointment.treatment === "") {
+            showError("Please select treatment.");
+            return;
+        }
+
+        if (appointment.appointmentDate === "") {
+            showError("Please select appointment date.");
+            return;
+        }
+
+        if (appointment.appointmentTime === "") {
+            showError("Please select appointment time.");
+            return;
+        }
+
+        if (appointment.homeVisit === "") {
+            showError("Please select Home Visit option.");
+            return;
+        }
+
+        if (appointment.emergencyContact !== "" &&
+            !/^[6-9][0-9]{9}$/.test(appointment.emergencyContact)) {
+
+            showError("Emergency contact number is invalid.");
+            return;
+        }
+
+        console.log("Appointment Request");
+
+        console.log(appointment);
+
+        // Everything is valid
+
+        loading.style.display = "block";
+
+        submitBtn.disabled = true;
+
+      // API call will come here in Part-2
+
+      try {
+
+    const response = await fetch("http://localhost:8080/api/appointments/book", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(appointment)
+
+    });
+
+    const result = await response.json();
+
+    loading.style.display = "none";
+
+    submitBtn.disabled = false;
+
+    if (result.success) {
+
+        successMessage.innerHTML = result.message;
+
+        successMessage.style.display = "block";
+
+        form.reset();
+
+    } else {
+
+        errorMessage.innerHTML = result.message;
+
+        errorMessage.style.display = "block";
+
+    }
+} catch (error) {
+
+    console.error(error);
+
+    showError("Unable to connect to the server. Please try again Later.");
+
+}
+
+function showError(message) {
+
+    loading.style.display = "none";
+
+    submitBtn.disabled = false;
+
+    successMessage.style.display = "none";
+
+    errorMessage.innerHTML = message;
+
+    errorMessage.style.display = "block";
+
+}
+
+});
+
+});
